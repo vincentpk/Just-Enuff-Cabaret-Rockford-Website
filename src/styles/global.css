@@ -47,17 +47,6 @@ a[href^="tel:"] { white-space: nowrap; } /* never break a phone number across li
 .btn-gold:hover { background: rgba(201, 168, 76, 0.1); transform: translateY(-2px); }
 
 /* ---------- Age gate ---------- */
-.age-gate {
-  position: fixed; inset: 0; z-index: 9999; background: #080404;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 1.8rem; padding: 2rem; text-align: center; transition: opacity 0.5s;
-}
-.age-gate.gone { opacity: 0; pointer-events: none; }
-.age-gate-logo { width: min(220px, 70vw); filter: drop-shadow(0 0 24px rgba(200, 16, 46, 0.65)); }
-.age-gate-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--white); }
-.age-gate-sub { color: var(--grey); font-style: italic; }
-.age-gate-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
-.age-gate-legal { font-size: 0.78rem; color: rgba(160, 144, 128, 0.55); max-width: 400px; line-height: 1.65; }
 
 /* ---------- Nav ---------- */
 nav {
