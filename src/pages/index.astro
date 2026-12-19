@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
-import { business, featuredDancers, packages, serviceAreas, happyHour } from '../data/site.js';
+import { business, featuredDancers, packages, serviceAreas, happyHour, weeknightSpecial } from '../data/site.js';
 
 const featuredPackages = packages.slice(0, 3);
 ---
 
 <Base
   title="Just Enuff Cabaret | Strip Club & Gentlemen's Club, Rockford"
-  description={`2026 ED Award nominee. Rockford's premier gentlemen's club: VIP bottle service, 20+ entertainers nightly, $1 pizza happy hour. Open 7 nights, 4 PM-2 AM.`}
+  description={`Free cover Mon-Wed 4-11 PM with $4 beers. Rockford's premier gentlemen's club: 20+ entertainers nightly, VIP bottle service. Open 7 nights, 4 PM-2 AM.`}
 >
   <div class="home-hero">
     <img class="hero-poster" src="/videos/hero-poster.jpg" alt="" aria-hidden="true" />
@@ -35,6 +35,27 @@ const featuredPackages = packages.slice(0, 3);
       </div>
     </div>
   </div>
+
+  {weeknightSpecial && (
+    <section style="padding:2.8rem 1.2rem;border-top:1px solid var(--gold);background:linear-gradient(180deg,rgba(200,16,46,0.22),rgba(201,168,76,0.08));">
+      <div class="inner" style="text-align:center;">
+        <span class="eyebrow" style="color:var(--gold-light);">{weeknightSpecial.eyebrow}</span>
+        <h2 class="section-title" style="margin:0.3rem 0 0.2rem;">{weeknightSpecial.days} · <em style="white-space:nowrap;">{weeknightSpecial.time}</em></h2>
+        <div class="rule"></div>
+        <div style="margin-top:1.6rem;display:flex;justify-content:center;gap:3.5rem;flex-wrap:wrap;">
+          {weeknightSpecial.items.map((it) => (
+            <div>
+              <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.04em;color:var(--gold-light);font-size:3rem;line-height:1;">{it.price}</div>
+              <div style="font-family:'Playfair Display',serif;color:var(--cream);font-size:1.1rem;margin-top:0.3rem;">{it.name}</div>
+            </div>
+          ))}
+        </div>
+        <p style="font-family:'Cormorant Garamond',serif;color:var(--grey);font-size:1.05rem;margin-top:1.4rem;">
+          No cover Monday, Tuesday, and Wednesday from 4 PM to 11 PM. Every beer is $4.
+        </p>
+      </div>
+    </section>
+  )}
 
   {happyHour && (
     <section style="padding:2.6rem 1.2rem;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);background:linear-gradient(180deg,rgba(200,16,46,0.12),rgba(201,168,76,0.06));">

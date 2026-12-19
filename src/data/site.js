@@ -49,6 +49,18 @@ export const business = {
   }
 };
 
+// Monday to Wednesday all-evening deal. Runs alongside (and longer than) the
+// happy hour below, so both bands show. Set to null to remove it everywhere.
+export const weeknightSpecial = {
+  eyebrow: 'Monday to Wednesday',
+  days: 'Free Cover',
+  time: '4 PM to 11 PM',
+  items: [
+    { name: 'Cover Charge', price: 'FREE' },
+    { name: 'Every Beer', price: '$4' }
+  ]
+};
+
 // Weekday happy hour specials (shown as a homepage band + on the menu page).
 // Edit prices/items here, or delete this block to remove the banner everywhere.
 export const happyHour = {
@@ -358,7 +370,7 @@ export const faqs = [
   },
   {
     q: 'Is there a cover charge?',
-    a: 'Cover varies by night and special event. Call us at (815) 399-4600 for tonight\'s details. VIP package guests receive priority entry.'
+    a: 'Cover is free every Monday, Tuesday, and Wednesday from 4 PM to 11 PM, and every beer is $4 during those hours. The rest of the week cover varies by night and special event, so call us at (815) 399-4600 for tonight\'s details. VIP package guests always have their cover waived and receive priority entry.'
   },
   {
     q: 'Is there a dress code?',
